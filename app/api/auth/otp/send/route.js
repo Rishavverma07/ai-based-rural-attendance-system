@@ -5,6 +5,7 @@ import { NextResponse } from "next/server";
 import { db } from "../../../../../lib/db.js";
 import { jsonError, readJson } from "../../../../../lib/api.js";
 import { sendVerificationCode } from "../../../../../lib/mail.js";
+import { describeMailFailure } from "../../../../../lib/mail-error.js";
 import { hashOtp } from "../../../../../lib/otp.js";
 
 export const runtime = "nodejs";
@@ -67,8 +68,8 @@ export async function POST(request) {
     return NextResponse.json({ ok: true, expiresInSeconds: 600 });
   } catch (error) {
     await db.emailOtp.deleteMany({ where: { email, codeHash } }).catch(() => {});
-    console.error("Sending verification email failed", { code: error.code || "MAIL_SEND_FAILED" });
-    const configured = error.code === "MAIL_CONFIG";
-    return jsonError(configured ? "Email delivery is not set up yet. Ask the administrator to configure the mail sender." : "We could not send the code right now. Check the mail sender settings and try again.", configured ? 503 : 502);
+    const failure = describeMailFailure(error);
+    console.error("Sending verification email failed", failure.diagnostic);
+    return jsonError(failure.userMessage, failure.status);
   }
 }

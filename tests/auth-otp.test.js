@@ -165,6 +165,28 @@ describe("signup email OTP API", () => {
     expect(mocks.sendVerificationCode).toHaveBeenCalledOnce();
   });
 
+  it("removes the OTP challenge and reports a safe actionable error when SMTP authentication fails", async () => {
+    mocks.sendVerificationCode.mockRejectedValueOnce(Object.assign(new Error("sensitive provider response"), {
+      code: "EAUTH",
+      responseCode: 535,
+      command: "AUTH PLAIN",
+      response: "private SMTP response that must not be logged",
+    }));
+    const log = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    const response = await sendOtp(request(registration()));
+    const body = await response.json();
+
+    expect(response.status).toBe(502);
+    expect(body.error).toContain("Gmail App Password");
+    expect(challenges.has(email)).toBe(false);
+    expect(log).toHaveBeenCalledWith("Sending verification email failed", {
+      code: "EAUTH", responseCode: 535, command: "AUTH",
+    });
+    expect(JSON.stringify(log.mock.calls)).not.toContain("private SMTP response");
+    expect(JSON.stringify(log.mock.calls)).not.toContain(email);
+  });
+
   it("allows only one concurrent resend to claim an elapsed cooldown", async () => {
     challenges.set(email, {
       email,
