@@ -8,16 +8,16 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          50: "#eff6ff",
-          100: "#dbeafe",
-          500: "#2563eb",
-          600: "#1d4ed8",
-          700: "#1e40af",
-          900: "#1e3a8a",
+          50: "#f4f6f1",
+          100: "#e4eadf",
+          500: "#52745d",
+          600: "#315b46",
+          700: "#264a38",
+          900: "#1d392b",
         },
       },
       boxShadow: {
-        card: "0 1px 3px 0 rgb(15 23 42 / 0.08), 0 1px 2px -1px rgb(15 23 42 / 0.08)",
+        card: "0 8px 24px rgb(41 39 32 / 0.06)",
       },
     },
   },

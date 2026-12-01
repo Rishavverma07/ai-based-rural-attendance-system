@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Eye, EyeOff, GraduationCap, Mail, ShieldCheck } from "lucide-react";
 import { useSchoolData } from "../../components/providers/school-data-provider";
@@ -112,35 +113,42 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen bg-slate-50 lg:grid lg:grid-cols-2">
-      <section className="relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 px-12 py-12 text-white lg:flex lg:flex-col lg:justify-between xl:px-20">
-        <div className="absolute -right-28 -top-28 h-96 w-96 rounded-full border border-white/10" />
-        <div className="absolute -bottom-40 -left-32 h-[34rem] w-[34rem] rounded-full border border-white/10" />
-        <div className="relative flex items-center gap-3"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"><GraduationCap size={24} /></span><span className="text-sm font-semibold tracking-wide">RURAL SCHOOL ATTENDANCE</span></div>
-        <div className="relative max-w-xl">
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-200">A calmer school day</p>
-          <h1 className="mt-5 text-4xl font-bold leading-tight xl:text-5xl">Attendance, organized for every classroom.</h1>
-          <p className="mt-5 max-w-lg text-base leading-7 text-blue-100/80">Keep student records, mark daily attendance, and share clear reports with your school team.</p>
-          <div className="mt-10 rounded-2xl border border-white/15 bg-white/10 p-5 shadow-2xl backdrop-blur-sm">
-            <div className="flex items-center justify-between border-b border-white/10 pb-4"><div><p className="text-xs text-blue-100/70">TODAY’S REGISTER</p><p className="mt-1 font-semibold">Class 5 · Section A</p></div><span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-200">Ready</span></div>
-            <div className="mt-4 grid grid-cols-3 gap-3">{[["128", "Students"], ["5", "Classes"], ["90.6%", "Present"]].map(([value, label]) => <div key={label} className="rounded-xl bg-slate-950/20 p-3"><p className="text-xl font-bold">{value}</p><p className="mt-1 text-xs text-blue-100/70">{label}</p></div>)}</div>
-          </div>
+    <main className="login-page min-h-screen bg-white lg:grid lg:grid-cols-2">
+      <section className="login-art-panel relative hidden min-h-screen overflow-hidden bg-gradient-to-br from-slate-950 via-blue-950 to-blue-800 text-white lg:block">
+        <div className="login-brand absolute flex items-center gap-2.5">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/20"><GraduationCap size={24} /></span>
+          <span className="text-sm font-semibold">RURAL SCHOOL ATTENDANCE</span>
         </div>
-        <p className="relative text-xs text-blue-100/60">Simple tools for teachers. Clear records for your school.</p>
+        <Image src="/login-reference-art-top.png" alt="" width={287} height={176} priority className="login-reference-art-top" />
+        <Image src="/login-reference-art-lower.png" alt="" width={159} height={105} className="login-reference-art-lower" />
+        <Image src="/login-reference-art-left.png" alt="" width={68} height={307} className="login-reference-art-left" />
+        <div className="login-story absolute">
+          <p className="login-font-name">Fraunces</p>
+          <p className="login-tagline">A CALMER SCHOOL DAY</p>
+          <h1>Attendance, organized<br className="hidden xl:block" /> for every classroom.</h1>
+          <p className="login-description">Keep student records, mark daily attendance, and share clear reports with your school team.</p>
+        </div>
+        <div className="login-register-card absolute rounded-2xl border border-white/15 bg-white/10 p-5 shadow-2xl backdrop-blur-sm">
+          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+            <div><p className="text-xs text-blue-100/70">TODAY’S REGISTER</p><p className="mt-1 font-semibold">Class 5 · Section A</p></div>
+            <span className="rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-medium text-emerald-200">Ready</span>
+          </div>
+          <div className="mt-3 grid grid-cols-3 gap-3">{[["128", "Students"], ["5", "Classes"], ["90.6%", "Present"]].map(([value, label]) => <div key={label} className="login-stat-tile"><p className="text-xl font-bold">{value}</p><p className="mt-1 text-xs text-blue-100/70">{label}</p></div>)}</div>
+        </div>
       </section>
 
-      <section className="flex min-h-screen items-center justify-center px-5 py-10 sm:px-8">
-        <div className="w-full max-w-md">
+      <section className="login-form-panel flex min-h-screen items-center justify-center bg-white px-5 py-10 sm:px-8">
+        <div className="w-full max-w-[400px]">
           <div className="mb-9 flex items-center gap-3 lg:hidden"><span className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-700 text-white"><GraduationCap size={24} /></span><span className="text-sm font-bold text-slate-900">Rural School Attendance</span></div>
           <div className="mb-8"><p className="text-sm font-semibold text-blue-700">TEACHER WORKSPACE</p><h2 className="mt-2 text-3xl font-bold tracking-tight text-slate-950">{step === "verify" ? "Check your email" : mode === "SIGNUP" ? "Create your account" : "Welcome back"}</h2><p className="mt-3 text-sm leading-6 text-slate-600">{step === "verify" ? "Enter the one-time code to verify your email and finish creating your account." : mode === "SIGNUP" ? "Add your details and choose a password. We’ll email you a code to verify your address." : "Sign in with the email and password you registered."}</p></div>
 
           {step === "details" ? <>
-            <div className="mb-6 grid grid-cols-2 rounded-xl bg-slate-200/70 p-1"><button type="button" onClick={() => changeMode("SIGNUP")} aria-pressed={mode === "SIGNUP"} className={`min-h-10 rounded-lg text-sm font-semibold transition ${mode === "SIGNUP" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Create account</button><button type="button" onClick={() => changeMode("LOGIN")} aria-pressed={mode === "LOGIN"} className={`min-h-10 rounded-lg text-sm font-semibold transition ${mode === "LOGIN" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Sign in</button></div>
+            <div className="login-tabs mb-6 grid grid-cols-2"><button type="button" onClick={() => changeMode("SIGNUP")} aria-pressed={mode === "SIGNUP"} className={`min-h-10 rounded-lg text-sm font-semibold transition ${mode === "SIGNUP" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Create account</button><button type="button" onClick={() => changeMode("LOGIN")} aria-pressed={mode === "LOGIN"} className={`min-h-10 rounded-lg text-sm font-semibold transition ${mode === "LOGIN" ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900"}`}>Sign in</button></div>
 
             {mode === "SIGNUP" ? <form className="space-y-4" onSubmit={submitRegistration}>
-              <div className="grid gap-4 sm:grid-cols-2"><Field label="First name" name="firstName" placeholder="Rishav" autoComplete="given-name" required /><Field label="Last name" name="lastName" placeholder="Sharma" autoComplete="family-name" required /></div>
-              <Field label="School name" name="schoolName" placeholder="Your school" autoComplete="organization" required />
-              <Field label="Email address" name="email" type="email" placeholder="you@gmail.com" autoComplete="email" required />
+              <div className="grid gap-4 sm:grid-cols-2"><Field label="First name" name="firstName" placeholder="Rajesh" autoComplete="given-name" required /><Field label="Last name" name="lastName" placeholder="e.g., Verma" autoComplete="family-name" required /></div>
+              <Field label="School name" name="schoolName" placeholder="e.g., Govt. Primary School, Rampur" autoComplete="organization" required />
+              <Field label="Email address" name="email" type="email" placeholder="e.g., rajesh.verma@edu.in" autoComplete="email" required />
               <PasswordField label="Password" name="password" visible={passwordVisible} onToggle={() => setPasswordVisible((visible) => !visible)} autoComplete="new-password" minLength={10} maxLength={72} required />
               <PasswordField label="Confirm password" name="confirmPassword" visible={confirmVisible} onToggle={() => setConfirmVisible((visible) => !visible)} autoComplete="new-password" minLength={10} maxLength={72} required />
               {error && <ErrorMessage>{error}</ErrorMessage>}

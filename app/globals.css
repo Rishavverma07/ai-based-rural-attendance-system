@@ -4,58 +4,123 @@
 
 :root {
   color-scheme: light;
-  background: #f8fafc;
-  color: #0f172a;
+  --canvas: #f5f1e9;
+  --ivory: #faf9f6;
+  --paper: #ffffff;
+  --forest: #315b46;
+  --sage: #829784;
+  --pale-green: #e4eadf;
+  --ink: #292720;
+  --muted: #77746b;
+  --line: #dedad1;
+  --input: #f0eee8;
+  background: var(--canvas);
+  color: var(--ink);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 }
 
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   min-height: 100vh;
   margin: 0;
-  background: #f8fafc;
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
-button,
-a {
-  -webkit-tap-highlight-color: transparent;
-}
+button, a { -webkit-tap-highlight-color: transparent; }
 
 :focus-visible {
-  outline: 3px solid #60a5fa;
+  outline: 3px solid #829784;
   outline-offset: 2px;
 }
 
-.skip-link {
-  position: fixed;
-  top: 0.75rem;
-  left: 0.75rem;
-  z-index: 100;
-  transform: translateY(-160%);
-  border-radius: 0.5rem;
-  background: #fff;
-  padding: 0.75rem 1rem;
-  color: #1d4ed8;
-  font-weight: 700;
-  box-shadow: 0 4px 12px rgb(15 23 42 / 15%);
-}
+/* Shared Tailwind color utilities now use the school’s warm forest palette. */
+.bg-slate-50 { background-color: var(--canvas) !important; }
+.bg-slate-100, .bg-slate-200\/70 { background-color: var(--input) !important; }
+.bg-white { background-color: var(--paper) !important; }
+.text-slate-950, .text-slate-900, .text-slate-800 { color: var(--ink) !important; }
+.text-slate-700, .text-slate-600, .text-slate-500, .text-slate-400 { color: var(--muted) !important; }
+.border-slate-300, .border-slate-200, .border-slate-100 { border-color: var(--line) !important; }
+.bg-brand-600, .bg-brand-700, .bg-blue-700 { background-color: var(--forest) !important; }
+.bg-brand-50, .bg-brand-100, .bg-blue-50 { background-color: var(--pale-green) !important; }
+.text-brand-700, .text-brand-600, .text-blue-700 { color: var(--forest) !important; }
+.border-blue-100 { border-color: var(--line) !important; }
+.focus\:border-blue-600:focus { border-color: var(--forest) !important; }
+.focus\:ring-blue-100:focus { --tw-ring-color: rgb(130 151 132 / 20%) !important; }
+.hover\:bg-brand-700:hover, .hover\:bg-blue-800:hover { background-color: #264a38 !important; }
+.hover\:text-brand-700:hover, .hover\:text-blue-900:hover { color: #264a38 !important; }
 
-.skip-link:focus {
-  transform: translateY(0);
+/* Login composition stays scoped to the authentication screen. */
+.login-page { background: var(--paper) !important; }
+.login-art-panel {
+  background: var(--canvas) !important;
+  color: var(--ink) !important;
+}
+.login-art-panel .text-white { color: var(--ink) !important; }
+.login-art-panel .text-blue-200,
+.login-art-panel .text-blue-100\/80,
+.login-art-panel .text-blue-100\/70,
+.login-art-panel .text-blue-100\/60 { color: var(--muted) !important; }
+.login-art-panel .border-white\/10,
+.login-art-panel .border-white\/15 { border-color: var(--line) !important; }
+.login-art-panel .bg-white\/10,
+.login-art-panel .bg-slate-950\/20 { background-color: rgb(255 255 255 / 72%) !important; }
+.login-art-panel .bg-emerald-400\/15 { background-color: var(--pale-green) !important; }
+.login-art-panel .text-emerald-200 { color: var(--forest) !important; }
+.login-art-panel .backdrop-blur-sm { backdrop-filter: none !important; }
+.login-art-panel { min-height: 620px; height: 100vh; }
+.login-brand { top: 6.5%; left: 10%; }
+.login-brand > span:first-child { background: #dedbd1 !important; color: var(--ink) !important; box-shadow: none; }
+.login-reference-art-top,
+.login-reference-art-lower,
+.login-reference-art-left { position: absolute; height: auto; object-fit: contain; pointer-events: none; }
+.login-reference-art-top { top: 11.7%; right: 0; width: 42.2%; }
+.login-reference-art-lower { top: 38.8%; right: 0; width: 23.4%; }
+.login-reference-art-left { top: 53.1%; left: 0; width: 10%; height: 47.2%; object-fit: fill; }
+.login-story { top: 21.5%; left: 10%; right: 5%; z-index: 1; }
+.login-font-name { margin: 0 0 25px; color: #29231e; font: 600 clamp(2.7rem, 3.8vw, 3.15rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+.login-tagline { margin: 0 0 15px; color: #292720; font-size: .82rem; font-weight: 700; letter-spacing: .19em; }
+.login-art-panel h1 { max-width: 12.2em; margin: 0; color: #29231e; font: 600 clamp(2.1rem, 3.35vw, 2.9rem)/1 Georgia, "Times New Roman", serif; letter-spacing: -.035em; }
+.login-description { max-width: 475px; margin: 20px 0 0; color: #39362f; font-size: .94rem; line-height: 1.55; }
+.login-art-panel .login-register-card { left: 10%; bottom: 5.5%; width: 76.5%; height: 172px; padding: 18px !important; border-color: #c8c3b7 !important; border-radius: 16px !important; background: rgb(178 174 163 / 25%) !important; box-shadow: 0 2px 5px rgb(41 39 32 / 8%) !important; }
+.login-register-card .border-b { border-color: #c8c3b7 !important; }
+.login-register-card .login-stat-tile { min-height: 64px; border-radius: 12px; background: rgb(163 159 148 / 28%); padding: 10px; }
+.login-form-panel { background: var(--paper) !important; }
+.login-form-panel h2 { color: #292720 !important; font-family: Inter, Arial, sans-serif; font-size: 1.75rem; font-weight: 650; letter-spacing: -.035em; }
+.login-tabs { height: 44px; border: 1px solid #e5e2db; border-radius: 12px; background: #eeece6 !important; padding: 3px; }
+.login-tabs button[aria-pressed="true"] { border-bottom: 3px solid var(--forest); border-radius: 9px 9px 5px 5px; box-shadow: none; }
+.login-register-card .text-xl { font-size: 1.25rem; }
+.login-form-panel input { border-radius: 11px !important; background: #f0eee8 !important; }
+
+/* Shared readable serif page titles and refined surfaces. */
+h1, h2 { letter-spacing: -0.025em; }
+main h1, main h2 { font-family: Georgia, "Times New Roman", serif; }
+input, select, textarea {
+  border-color: var(--line) !important;
+  background-color: var(--input) !important;
+  color: var(--ink) !important;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--forest) !important;
+  --tw-ring-color: rgb(49 91 70 / 16%) !important;
+}
+button { transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
+
+.skip-link {
+  position: fixed; top: .75rem; left: .75rem; z-index: 100;
+  transform: translateY(-160%); border-radius: .5rem; background: var(--paper);
+  padding: .75rem 1rem; color: var(--forest); font-weight: 700;
+  box-shadow: 0 4px 12px rgb(41 39 32 / 12%);
+}
+.skip-link:focus { transform: translateY(0); }
+
+@media (max-width: 1023px) {
+  .login-art-panel { height: auto; min-height: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
